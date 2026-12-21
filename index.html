@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jonicha Consulting | Structural and Civil Engineering</title>
-  <meta name="description" content="Jonicha Consulting provides structural and civil engineering for architects, building designers and builders in [city or region].">
+  <meta name="description" content="Jonicha Consulting provides structural and civil engineering for architects, building designers and builders across Victoria.">
   <style>
     :root {
       --ink: #1c1f23;
@@ -36,6 +36,7 @@
     .brand { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
     .brand-name { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.04em; }
     .brand-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 520px) { .brand-sub { display: none; } }
     .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; padding: 0; }
     .nav ul a { text-decoration: none; font-size: 0.92rem; color: var(--muted); }
     .nav ul a:hover { color: var(--accent); }
@@ -56,7 +57,7 @@
     .clients { margin-top: 40px; color: var(--muted); }
 
     /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 28px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 36px 28px; }
     .project .photo { aspect-ratio: 4 / 3; background: #dcd8d0; object-fit: cover; width: 100%; }
     .project .meta { margin-top: 14px; }
     .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
@@ -67,6 +68,7 @@
     .about .photo { width: 260px; aspect-ratio: 4 / 5; background: #dcd8d0; object-fit: cover; }
     .quals { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
     .quals li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+        .about.no-photo { grid-template-columns: 1fr; max-width: 760px; }
     @media (max-width: 720px) { .about { grid-template-columns: 1fr; gap: 28px; } }
 
     /* Testimonials */
@@ -136,23 +138,15 @@
     <section id="services">
       <div class="wrap">
         <p class="eyebrow">Services</p>
-        <h2>[Short heading, e.g. What we do]</h2>
+        <h2>What we do</h2>
         <div class="services">
           <div class="service">
-            <h3>[Structural design]</h3>
-            <p>[One or two sentences, e.g. new homes, extensions and multi-unit residential.]</p>
+            <h3>Structural design</h3>
+            <p>New homes, extensions and multi-unit residential.</p>
           </div>
           <div class="service">
-            <h3>[Civil design]</h3>
-            <p>[One or two sentences, e.g. stormwater drainage and site works.]</p>
-          </div>
-          <div class="service">
-            <h3>[Inspections and certification]</h3>
-            <p>[One or two sentences.]</p>
-          </div>
-          <div class="service">
-            <h3>[Service 4]</h3>
-            <p>[One or two sentences.]</p>
+            <h3>Civil design</h3>
+            <p>Stormwater drainage and site works.</p>
           </div>
         </div>
         <p class="clients">We work with architects, building designers and builders.  [Optional: a line on the types of projects, e.g. residential, commercial and education.]</p>
@@ -163,30 +157,14 @@
     <section id="projects" class="alt">
       <div class="wrap">
         <p class="eyebrow">Projects</p>
-        <h2>[Short heading, e.g. Selected projects]</h2>
+        <h2>Selected projects</h2>
         <div class="projects">
           <article class="project">
-            <img class="photo" src="images/project-1.jpg" alt="[What the photo shows, e.g. steel frame going up]">
+            <img class="photo" src="images/pond-house.jpg" alt="Pond House at dusk: renovated period home with a new extension opening onto a reflection pond">
             <div class="meta">
-              <span class="tag">[Stage, e.g. Under construction]</span>
-              <h3>[Project type, suburb]</h3>
-              <p>[One sentence: what you did, e.g. Structural design for a two-storey home on a sloping site.]</p>
-            </div>
-          </article>
-          <article class="project">
-            <img class="photo" src="images/project-2.jpg" alt="[What the photo shows]">
-            <div class="meta">
-              <span class="tag">[Stage, e.g. Footings]</span>
-              <h3>[Project type, suburb]</h3>
-              <p>[One sentence.]</p>
-            </div>
-          </article>
-          <article class="project">
-            <img class="photo" src="images/project-3.jpg" alt="[What the photo shows]">
-            <div class="meta">
-              <span class="tag">[Stage, e.g. Completed]</span>
-              <h3>[Project type, suburb]</h3>
-              <p>[One sentence.]</p>
+              <span class="tag">Completed</span>
+              <h3>Pond House</h3>
+              <p>Structural design for renovation to an existing period dwelling.</p>
             </div>
           </article>
         </div>
@@ -196,17 +174,18 @@
     <!-- ABOUT -->
     <section id="about">
       <div class="wrap">
-        <div class="about">
-          <!-- Headshot placeholder: add images/headshot.jpg later.  Delete this img line until then if preferred. -->
-          <img class="photo" src="images/headshot.jpg" alt="[Name], Principal Engineer">
+        <div class="about no-photo">
+          <!-- Headshot: when there is one, save it as images/headshot.jpg, remove the comment marks around
+               the img line below, and delete " no-photo" from the class on the div above. -->
+          <!-- <img class="photo" src="images/headshot.jpg" alt="Christos Garagounis"> -->
           <div>
             <p class="eyebrow">About</p>
-            <h2>[Name], Principal Engineer</h2>
-            <p>[Two or three sentences: years of experience, the kind of projects, how you work with designers.]</p>
+            <h2>Christos Garagounis, Director &amp; Principal Engineer</h2>
+            <p>30 years of experience working in residential, industrial and commercial projects, providing structural and civil engineering solutions.</p>
             <ul class="quals">
-              <li>[Degree, e.g. Bachelor of Engineering (Civil)]</li>
-              <li>[Professional membership, e.g. Engineers Australia]</li>
-              <li>[Registration, e.g. state registration number]</li>
+              <li>Bachelor of Engineering (Civil), Bachelor of Commerce</li>
+              <li>Member of the Institution of Engineers</li>
+              <li>Registered engineer, State of Victoria</li>
             </ul>
           </div>
         </div>
@@ -237,10 +216,10 @@
           <div class="contact-details">
             <p class="eyebrow">Contact</p>
             <h2>Discuss a project</h2>
-            <p>[One line, e.g. Send through a few details and we'll be in touch within one business day.]</p>
-            <p>Email: <a href="mailto:[email]@jonicha.com.au">[email]@jonicha.com.au</a></p>
-            <p>Phone: <a href="tel:[digits]">[phone number]</a></p>
-            <p>[Service area, e.g. Based in (suburb), working across (region)]</p>
+            <p>Tell us about your needs and we'll be in touch.</p>
+            <p>Email: <a href="mailto:jonichaeng@bigpond.com">jonichaeng@bigpond.com</a></p>
+            <p>Phone: <a href="tel:+61402947843">+61 402 947 843</a></p>
+            <p>Based in the Inner North, servicing state-wide projects.</p>
           </div>
         </div>
       </div>
